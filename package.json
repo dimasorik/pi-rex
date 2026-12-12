@@ -1,9 +1,10 @@
 {
-  "name": "pi-rex",
+  "name": "@dimasorik/pi-rex",
   "version": "0.1.0",
   "description": "Run pi's long or noisy commands (builds, tests, docker) in a visible Rex terminal pane",
   "keywords": ["pi-package", "pi-extension", "rex", "terminal"],
   "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/dimasorik/pi-rex.git" },
   "type": "module",
   "files": ["src", "README.md", "CHANGELOG.md", "LICENSE"],
   "pi": {

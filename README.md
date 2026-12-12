@@ -31,7 +31,7 @@ globally.
 ## Installation
 
 ```sh
-pi install git:github.com/dimasorik/pi-rex
+pi install npm:@dimasorik/pi-rex
 ```
 
 Then start a new pi session inside Rex, or run `/reload`.
@@ -39,14 +39,14 @@ Then start a new pi session inside Rex, or run `/reload`.
 Try it for one session, without installing:
 
 ```sh
-pi -e git:github.com/dimasorik/pi-rex
+pi -e npm:@dimasorik/pi-rex
 ```
 
 Update or remove it:
 
 ```sh
 pi update --extensions
-pi remove git:github.com/dimasorik/pi-rex
+pi remove npm:@dimasorik/pi-rex
 ```
 
 To work on the code, install from a local clone instead:

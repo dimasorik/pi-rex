@@ -113,6 +113,11 @@ pi -p --no-session -e ./src/index.ts \
 Ideas for later versions: commands to jump to or zoom a pane, reading the user's other panes,
 status-bar summary of running panes.
 
+## Related
+
+- [pi-mermaid](https://github.com/dimasorik/pi-mermaid): pi extension that draws Mermaid diagrams in the transcript.
+- [java-dev-rex-plugins](https://github.com/dimasorik/java-dev-rex-plugins): Rex plugins to build Maven projects, manage Docker, and jump to any tab.
+
 ## License
 
 [MIT](LICENSE)

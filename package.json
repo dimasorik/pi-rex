@@ -1,6 +1,6 @@
 {
   "name": "@dimasorik/pi-rex",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Run pi's long or noisy commands (builds, tests, docker) in a visible Rex terminal pane",
   "keywords": [
     "pi-package",

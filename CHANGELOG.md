@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.2]
+
+- Releases are published to npm from GitHub Actions with trusted publishing, with provenance; the README says how to release.
+
 ## [0.1.1]
 
 - README: a Related section linking pi-mermaid and java-dev-rex-plugins, and how to run the tests.

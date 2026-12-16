@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1]
+
+- README: a Related section linking pi-mermaid and java-dev-rex-plugins, and how to run the tests.
+- Tests (`rex_run`, `/rex-close`) with a fake pi, type checking and CI; no change to the extension itself.
+
 ## [0.1.0]
 
 - `rex_run` tool: run a command in a Rex pane below pi, wait, return exit code and output tail; a one-line status (elapsed time, latest line) while it runs.

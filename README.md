@@ -131,6 +131,7 @@ status-bar summary of running panes.
 
 - [pi-mermaid](https://github.com/dimasorik/pi-mermaid): pi extension that draws Mermaid diagrams in the transcript.
 - [java-dev-rex-plugins](https://github.com/dimasorik/java-dev-rex-plugins): Rex plugins to build Maven projects, manage Docker, and jump to any tab.
+- [cc-rex](https://github.com/dimasorik/cc-rex): the same idea for Claude Code, as a Claude Code plugin.
 
 ## License
 

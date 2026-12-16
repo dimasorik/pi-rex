@@ -110,6 +110,16 @@ pi -p --no-session -e ./src/index.ts \
   "Call rex_run with command 'echo hi; exit 3'"   # one-shot check
 ```
 
+Tests run the extension against a fake pi, so they need neither pi nor Rex:
+
+```sh
+npm install
+npm run typecheck
+npm test
+```
+
+CI runs both on every pull request; `main` only accepts changes through pull requests that pass it.
+
 Ideas for later versions: commands to jump to or zoom a pane, reading the user's other panes,
 status-bar summary of running panes.
 

@@ -87,3 +87,18 @@ test("wait=false returns at once, and /rex-close closes the pane", async () => {
 	assert.ok(calls.some((c) => c[1] === "close" && c[2] === "blk-1"));
 	assert.deepEqual(notes, ["Closed 1 Rex pane(s)"]);
 });
+
+test("ready returns once a startup line appears and leaves the server running", async () => {
+	const { calls, tools } = fakePi(undefined, "booting\nStarted App in 3.2 seconds\n");
+	const result = await run(tools, { command: "./mvnw spring-boot:run", ready: "Started .* in" });
+	assert.equal(result.details.state, "ready");
+	assert.match(result.content[0].text, /^ready after .*still running in Rex pane blk-1/);
+	assert.match(result.content[0].text, /Started App in 3.2 seconds$/);
+	assert.ok(!calls.some((c) => c[1] === "close"));
+});
+
+test("a bad ready regex fails before any pane opens", async () => {
+	const { calls, tools } = fakePi(0);
+	await assert.rejects(run(tools, { command: "npm run dev", ready: "(" }), SyntaxError);
+	assert.equal(calls.length, 0);
+});

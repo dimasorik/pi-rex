@@ -1,13 +1,17 @@
-# Publishes to npm when a version tag is pushed: git tag vX.Y.Z && git push origin vX.Y.Z
-# npm trusts this workflow through OIDC (trusted publishing), so the repository holds no npm token.
+# Releases from main: when package.json's version is not on npm yet, this checks and tests the
+# commit, publishes it, and creates the vX.Y.Z tag and GitHub release from the CHANGELOG entry.
+# So a release is a merged PR that bumps the version. Other pushes to main stop after the check.
+# npm trusts this workflow file through OIDC (trusted publishing): no npm token in the repository.
 name: Publish
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
 
 permissions:
-  contents: write # the GitHub release
+  contents: write # the tag and GitHub release
   id-token: write # npm trusted publishing
+
+concurrency: publish
 
 jobs:
   publish:
@@ -18,17 +22,31 @@ jobs:
         with:
           node-version: 24 # npm 11.5.1+ for trusted publishing
           registry-url: https://registry.npmjs.org
-      - name: Tag matches package.json
-        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm publish --access public
-      - name: GitHub release from the CHANGELOG
+      - name: New version?
+        id: version
+        run: |
+          name=$(node -p 'require("./package.json").name') v=$(node -p 'require("./package.json").version')
+          echo "v=$v" >> "$GITHUB_OUTPUT"
+          if npm view "$name@$v" version >/dev/null 2>&1; then echo "$name@$v is already on npm"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.version.outputs.new
+        run: npm ci
+      - if: steps.version.outputs.new
+        run: npm run typecheck
+      - if: steps.version.outputs.new
+        run: npm test
+      - name: Release notes from the CHANGELOG
+        if: steps.version.outputs.new
+        run: |
+          v=${{ steps.version.outputs.v }}
+          awk -v v="$v" '/^## /{on = ($0 ~ "^## \\[?" v "\\]?( |$)"); next} on' CHANGELOG.md > notes.md
+          grep -q . notes.md || { echo "CHANGELOG.md has no entry for $v"; exit 1; }
+          echo -e "\nInstall: \`pi install npm:$(node -p 'require("./package.json").name')\`" >> notes.md
+      - if: steps.version.outputs.new
+        run: npm publish --access public
+      - name: Tag and GitHub release
+        if: steps.version.outputs.new
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          v="${GITHUB_REF_NAME#v}"
-          awk -v v="$v" '/^## /{on = ($0 ~ "^## \\[?" v "\\]?$"); next} on' CHANGELOG.md > notes.md
-          echo -e "\nInstall: \`pi install npm:$(node -p 'require("./package.json").name')\`" >> notes.md
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
+          t=v${{ steps.version.outputs.v }}
+          gh release view "$t" >/dev/null 2>&1 || gh release create "$t" --target "$GITHUB_SHA" --title "$t" --notes-file notes.md

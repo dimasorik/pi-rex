@@ -1,7 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [0.2.0]
 
+- Releases publish automatically: merging a version bump to `main` tests it, publishes it to npm
+  and creates the tag and GitHub release.
+- The README links cc-rex under "Related".
 - `ready` option: give a regex for a dev server's startup line and `rex_run` returns as soon as it
   appears, with the server still running in its pane.
 

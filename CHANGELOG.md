@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- `ready` option: give a regex for a dev server's startup line and `rex_run` returns as soon as it
+  appears, with the server still running in its pane.
+
 ## [0.1.2]
 
 - Releases are published to npm from GitHub Actions with trusted publishing, with provenance; the README says how to release.

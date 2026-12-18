@@ -80,6 +80,7 @@ Examples of what the model sends:
 | `label` | `<program>-pi` | Pane label, shown in Rex's sidebar. |
 | `wait` | `true` | Wait for the command. `false` returns the pane id at once, for servers and tails. |
 | `close` | `on_success` | `on_success`, `always` or `never`: when to close the pane after the command ends. |
+| `ready` | none | Regex for a startup line, e.g. `Started .* in\|Listening on`. Returns as soon as the output matches; the server keeps running in its pane. |
 | `timeout_seconds` | `1800` | Stop waiting after this long. The command keeps running in its pane. |
 | `tail_lines` | `80` | Lines of output returned to the model. |
 

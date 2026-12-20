@@ -82,6 +82,7 @@ Examples of what the model sends:
 | `close` | `on_success` | `on_success`, `always` or `never`: when to close the pane after the command ends. |
 | `ready` | none | Regex for a startup line, e.g. `Started .* in\|Listening on`. Returns as soon as the output matches; the server keeps running in its pane. |
 | `timeout_seconds` | `1800` | Stop waiting after this long. The command keeps running in its pane. |
+| `kill_on_timeout` | `false` | On timeout, stop the command and close its pane instead of leaving it running. |
 | `tail_lines` | `80` | Lines of output returned to the model. |
 
 Pressing Esc in pi stops waiting but leaves the command running in its pane; close the pane

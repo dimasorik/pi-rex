@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- `kill_on_timeout` option: when `timeout_seconds` runs out, stop the command and close its pane
+  instead of leaving it running.
+
 ## [0.2.0]
 
 - Releases publish automatically: merging a version bump to `main` tests it, publishes it to npm

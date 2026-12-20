@@ -102,3 +102,20 @@ test("a bad ready regex fails before any pane opens", async () => {
 	await assert.rejects(run(tools, { command: "npm run dev", ready: "(" }), SyntaxError);
 	assert.equal(calls.length, 0);
 });
+
+test("kill_on_timeout stops the command and closes its pane", async () => {
+	const { calls, tools } = fakePi(undefined, "still running\n");
+	const result = await run(tools, { command: "npm test", timeout_seconds: 0, kill_on_timeout: true });
+	assert.equal(result.details.state, "timeout");
+	assert.equal(result.isError, true);
+	assert.match(result.content[0].text, /^Timed out .*stopped the command and closed its pane/);
+	assert.ok(calls.some((c) => c[1] === "close" && c[2] === "blk-1"));
+});
+
+test("a timeout without kill_on_timeout leaves the command running", async () => {
+	const { calls, tools } = fakePi(undefined);
+	const result = await run(tools, { command: "npm test", timeout_seconds: 0 });
+	assert.equal(result.details.state, "timeout");
+	assert.match(result.content[0].text, /still running in Rex pane blk-1/);
+	assert.ok(!calls.some((c) => c[1] === "close"));
+});

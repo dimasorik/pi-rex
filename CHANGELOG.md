@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.3.0]
 
 - `kill_on_timeout` option: when `timeout_seconds` runs out, stop the command and close its pane
   instead of leaving it running.

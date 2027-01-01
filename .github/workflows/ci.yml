@@ -3,12 +3,21 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, edited] # edited: the title picks the version
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # the PR's merge commit and main, for the release check
+      # Every merge to main releases: a PR that changes what users get must carry its version.
+      - name: Release version
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: bash .github/check-release.sh "$TITLE"
       - uses: actions/setup-node@v4
         with:
           node-version: 22

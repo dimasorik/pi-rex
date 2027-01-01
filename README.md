@@ -122,10 +122,13 @@ npm test
 
 CI runs both on every pull request; `main` only accepts changes through pull requests that pass it.
 
-To release, merge a pull request that bumps `version` in `package.json`
-(`npm version X.Y.Z --no-git-tag-version`) and adds a CHANGELOG entry. On `main`, the Publish
-workflow sees a version npm doesn't have, type-checks and tests it, publishes it through trusted
-publishing (no npm token anywhere), and creates the `vX.Y.Z` tag and GitHub release.
+Every merge to `main` releases. A pull request that changes what users get carries its version
+in `package.json` (`npm version X.Y.Z --no-git-tag-version`) and a CHANGELOG entry: the next minor
+for a title that starts with `feat`, else the next patch. CI's "Release version" step says which
+version it wants. Changes to CI, docs, tests or dev dependencies need none and release nothing. On
+`main`, the Publish workflow sees a version npm doesn't have, type-checks and tests it, publishes
+it through trusted publishing (no npm token anywhere), and creates the `vX.Y.Z` tag and GitHub
+release.
 
 Ideas for later versions: commands to jump to or zoom a pane, reading the user's other panes,
 status-bar summary of running panes.

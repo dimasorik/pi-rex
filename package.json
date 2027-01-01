@@ -41,5 +41,8 @@
   "scripts": {
     "typecheck": "tsc -p .",
     "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts"
+  },
+  "overrides": {
+    "minimatch": "11.0.31"
   }
 }
